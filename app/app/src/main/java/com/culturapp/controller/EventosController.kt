@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.culturapp.model.data.Evento
 import com.culturapp.model.data.Filtros
+import com.culturapp.model.data.estaTerminado
 import com.culturapp.model.repository.EventoRepository
 import com.culturapp.model.repository.FiltrosRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +31,7 @@ class EventosController(
     ) { lista, filtros, texto ->
         lista
             .filter { it.estado == "aprobado" }
-            .filter { !esPasado(it) }
+            .filter { !it.estaTerminado() }
             .filter { cumpleFiltros(it, filtros) }
             .filter { coincideBusqueda(it, texto) }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -48,18 +49,6 @@ class EventosController(
 
     fun actualizarBusqueda(texto: String) {
         _busqueda.value = texto
-    }
-
-    private fun esPasado(evento: Evento): Boolean {
-        val ahora = com.google.firebase.Timestamp.now()
-        val fin = evento.fechaFin ?: run {
-            if (evento.duracionMinutos > 0)
-                com.google.firebase.Timestamp(
-                    evento.fechaInicio.seconds + evento.duracionMinutos * 60L, 0
-                )
-            else return false
-        }
-        return fin < ahora
     }
 
     private fun cumpleFiltros(evento: Evento, filtros: Filtros): Boolean {

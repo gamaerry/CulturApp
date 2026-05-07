@@ -3,6 +3,7 @@ package com.culturapp.model.data
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.DocumentId
 import com.google.firebase.firestore.GeoPoint
+import java.util.Calendar
 
 data class Evento(
     @DocumentId val id: String = "",
@@ -26,3 +27,21 @@ data class Evento(
     val estado: String = "pendiente",
     val motivoRechazo: String = ""
 )
+
+fun Evento.estaTerminado(): Boolean {
+    val ahora = Timestamp.now()
+    val fin = fechaFin ?: if (duracionMinutos > 0)
+        Timestamp(fechaInicio.seconds + duracionMinutos * 60L, 0)
+    else {
+        val cal = Calendar.getInstance().apply {
+            timeInMillis = fechaInicio.seconds * 1000
+            add(Calendar.DAY_OF_MONTH, 1)
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        Timestamp(cal.timeInMillis / 1000, 0)
+    }
+    return fin < ahora
+}

@@ -32,7 +32,9 @@ import java.util.Locale
 fun EventoCard(
     evento: Evento,
     alTocar: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    alFiltrarCategoria: ((String) -> Unit)? = null,
+    alFiltrarCosto: ((String) -> Unit)? = null
 ) {
     val descripcionAccesibilidad = "Evento: ${evento.titulo}, ${evento.costo}"
     Card(
@@ -78,7 +80,7 @@ fun EventoCard(
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (evento.costo == "gratuito") {
                     SuggestionChip(
-                        onClick = {},
+                        onClick = { alFiltrarCosto?.invoke("gratuito") },
                         label = { Text("Gratuito", style = MaterialTheme.typography.labelMedium) },
                         colors = SuggestionChipDefaults.suggestionChipColors(
                             containerColor = VinoSeleccion.copy(alpha = 0.14f),
@@ -88,7 +90,7 @@ fun EventoCard(
                 }
                 evento.categorias.take(2).forEach { cat ->
                     SuggestionChip(
-                        onClick = {},
+                        onClick = { alFiltrarCategoria?.invoke(cat) },
                         label = { Text(cat, style = MaterialTheme.typography.labelMedium) }
                     )
                 }

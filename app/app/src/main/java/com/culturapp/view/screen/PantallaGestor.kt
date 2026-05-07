@@ -44,7 +44,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -53,9 +52,13 @@ import com.culturapp.controller.GestorController
 import com.culturapp.model.data.Evento
 import com.culturapp.model.repository.EventoRepository
 import com.culturapp.view.component.EstadoVacio
-import com.culturapp.view.theme.Verde
+import com.culturapp.model.data.estaTerminado
 import com.culturapp.view.theme.Amarillo
+import com.culturapp.view.theme.GrisPizarra
 import com.culturapp.view.theme.Rojo
+import com.culturapp.view.theme.TextoSobrePrimario
+import com.culturapp.view.theme.TextoSobreSuperficie
+import com.culturapp.view.theme.Verde
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
@@ -202,10 +205,14 @@ private fun EventoGestorCard(
     alEliminar: () -> Unit,
     alVerRechazo: () -> Unit
 ) {
-    val (colorEstado, etiquetaEstado) = when (evento.estado) {
-        "aprobado" -> Verde to "Aprobado"
-        "rechazado" -> Rojo to "Rechazado"
-        else -> Amarillo to "En revisión"
+    val estadoEfectivo = if (evento.estado == "aprobado" && evento.estaTerminado())
+        "terminado" else evento.estado
+
+    val (colorEstado, etiquetaEstado, textoEstado) = when (estadoEfectivo) {
+        "aprobado"  -> Triple(Verde,       "Aprobado",    TextoSobrePrimario)
+        "rechazado" -> Triple(Rojo,        "Rechazado",   TextoSobrePrimario)
+        "terminado" -> Triple(GrisPizarra, "Terminado",   TextoSobrePrimario)
+        else        -> Triple(Amarillo,    "En revisión", TextoSobreSuperficie)
     }
 
     Card(
@@ -218,19 +225,20 @@ private fun EventoGestorCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(evento.titulo, style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Surface(
                         shape = MaterialTheme.shapes.small,
-                        color = colorEstado.copy(alpha = 0.15f)
+                        color = colorEstado
                     ) {
                         Text(
                             etiquetaEstado,
                             style = MaterialTheme.typography.labelMedium,
-                            color = colorEstado,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                            color = textoEstado,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
-                    if (evento.estado == "rechazado" && evento.motivoRechazo.isNotBlank()) {
+                    if (estadoEfectivo == "rechazado" && evento.motivoRechazo.isNotBlank()) {
                         Spacer(Modifier.width(4.dp))
                         TextButton(onClick = alVerRechazo) { Text("Ver motivo") }
                     }
