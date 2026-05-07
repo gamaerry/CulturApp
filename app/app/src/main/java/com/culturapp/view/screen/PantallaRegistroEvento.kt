@@ -23,10 +23,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import com.culturapp.view.component.coloresChipFiltro
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -107,7 +109,9 @@ fun PantallaRegistroEvento(
     var fotosExistentes by remember { mutableStateOf(emptyList<String>()) }
     var ubicacionSeleccionada by remember { mutableStateOf<GeoPoint?>(null) }
     var fechaInicioMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    var fechaFinMs by remember { mutableStateOf<Long?>(null) }
     var mostrarDatePicker by remember { mutableStateOf(false) }
+    var mostrarDatePickerFin by remember { mutableStateOf(false) }
     val formatoFecha = remember { SimpleDateFormat("dd/MM/yyyy", Locale("es", "MX")) }
 
     val launcherFotos = rememberLauncherForActivityResult(
@@ -136,6 +140,7 @@ fun PantallaRegistroEvento(
                     fotosExistentes = ev.fotos
                     ubicacionSeleccionada = ev.ubicacion
                     fechaInicioMs = ev.fechaInicio.seconds * 1000
+                    fechaFinMs = ev.fechaFin?.let { it.seconds * 1000 }
                 }
             }
         }
@@ -169,6 +174,24 @@ fun PantallaRegistroEvento(
                 TextButton(onClick = { mostrarDatePicker = false }) { Text("Cancelar") }
             }
         ) { DatePicker(state = estadoDatePicker) }
+    }
+
+    if (mostrarDatePickerFin) {
+        val estadoDatePickerFin = rememberDatePickerState(
+            initialSelectedDateMillis = fechaFinMs ?: fechaInicioMs
+        )
+        DatePickerDialog(
+            onDismissRequest = { mostrarDatePickerFin = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    estadoDatePickerFin.selectedDateMillis?.let { fechaFinMs = it }
+                    mostrarDatePickerFin = false
+                }) { Text("Aceptar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDatePickerFin = false }) { Text("Cancelar") }
+            }
+        ) { DatePicker(state = estadoDatePickerFin) }
     }
 
     Scaffold(
@@ -220,6 +243,28 @@ fun PantallaRegistroEvento(
                 Box(modifier = Modifier.matchParentSize().clickable { mostrarDatePicker = true })
             }
 
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(modifier = Modifier.weight(1f)) {
+                    OutlinedTextField(
+                        value = fechaFinMs?.let { formatoFecha.format(Date(it)) } ?: "",
+                        onValueChange = {},
+                        label = { Text("Fecha de fin (opcional)") },
+                        modifier = Modifier.fillMaxWidth(),
+                        readOnly = true,
+                        enabled = false
+                    )
+                    Box(modifier = Modifier.matchParentSize().clickable { mostrarDatePickerFin = true })
+                }
+                if (fechaFinMs != null) {
+                    IconButton(onClick = { fechaFinMs = null }) {
+                        Icon(Icons.Default.Close, contentDescription = "Limpiar fecha de fin")
+                    }
+                }
+            }
+
             OutlinedTextField(
                 value = hora,
                 onValueChange = { hora = it },
@@ -263,7 +308,7 @@ fun PantallaRegistroEvento(
             OutlinedTextField(
                 value = capacidad,
                 onValueChange = { capacidad = it },
-                label = { Text("Capacidad (personas)") },
+                label = { Text("Capacidad de personas (opcional)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -271,7 +316,7 @@ fun PantallaRegistroEvento(
             OutlinedTextField(
                 value = clasificacion,
                 onValueChange = { clasificacion = it },
-                label = { Text("Clasificación (ej. Todas las edades)") },
+                label = { Text("Clasificación (opcional, ej. Todas las edades)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true
             )
@@ -370,6 +415,7 @@ fun PantallaRegistroEvento(
                         titulo = titulo,
                         descripcion = descripcion,
                         fechaInicio = Timestamp(fechaInicioMs / 1000, 0),
+                        fechaFin = fechaFinMs?.let { Timestamp(it / 1000, 0) },
                         hora = hora,
                         categorias = categoriasSeleccionadas,
                         costo = costo,
