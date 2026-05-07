@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ import com.culturapp.controller.AuthController
 import com.culturapp.controller.FiltrosController
 import com.culturapp.model.data.Filtros
 import com.culturapp.view.component.CabeceraPantalla
+import com.culturapp.view.component.coloresChipFiltro
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -83,7 +85,8 @@ fun PantallaConfiguracion(
                                 filtrosGuardados.categorias + cat
                             filtrosController.guardar(filtrosGuardados.copy(categorias = nuevas))
                         },
-                        label = { Text(cat) }
+                        label = { Text(cat) },
+                        colors = coloresChipFiltro()
                     )
                 }
             }
@@ -99,7 +102,8 @@ fun PantallaConfiguracion(
                     FilterChip(
                         selected = filtrosGuardados.costo == valor,
                         onClick = { filtrosController.guardar(filtrosGuardados.copy(costo = valor)) },
-                        label = { Text(etiqueta) }
+                        label = { Text(etiqueta) },
+                        colors = coloresChipFiltro()
                     )
                 }
             }
@@ -116,7 +120,8 @@ fun PantallaConfiguracion(
                     FilterChip(
                         selected = filtrosGuardados.duracion == valor,
                         onClick = { filtrosController.guardar(filtrosGuardados.copy(duracion = valor)) },
-                        label = { Text(etiqueta) }
+                        label = { Text(etiqueta) },
+                        colors = coloresChipFiltro()
                     )
                 }
             }

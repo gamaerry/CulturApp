@@ -24,6 +24,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import com.culturapp.view.component.coloresChipFiltro
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -203,7 +204,8 @@ fun PantallaRegistroGestor(
                                 categoriasSeleccionadas + cat
                             }
                         },
-                        label = { Text(cat) }
+                        label = { Text(cat) },
+                        colors = coloresChipFiltro()
                     )
                 }
             }
