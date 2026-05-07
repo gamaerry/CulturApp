@@ -20,7 +20,7 @@ class GestorRepository {
     }
 
     suspend fun subirFotoPerfil(uid: String, bytes: ByteArray): String {
-        val ref = almacenamiento.reference.child("perfiles/$uid.jpg")
+        val ref = almacenamiento.reference.child("perfiles/$uid/foto.jpg")
         ref.putBytes(bytes).await()
         return ref.downloadUrl.await().toString()
     }

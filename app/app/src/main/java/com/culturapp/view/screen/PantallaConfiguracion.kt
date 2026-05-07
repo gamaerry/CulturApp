@@ -50,6 +50,11 @@ fun PantallaConfiguracion(
     val categorias by filtrosController.categorias.collectAsStateWithLifecycle()
 
     var filtrosTemp by remember(filtrosGuardados) { mutableStateOf(filtrosGuardados) }
+    var eraAutenticado by remember { mutableStateOf(estaAutenticado) }
+    LaunchedEffect(estaAutenticado) {
+        if (estaAutenticado && !eraAutenticado) alIniciarSesion()
+        eraAutenticado = estaAutenticado
+    }
 
     val launherSignIn = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult()

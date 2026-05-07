@@ -68,7 +68,9 @@ fun PantallaGestor(
     var eventoRechazo by remember { mutableStateOf<Evento?>(null) }
 
     LaunchedEffect(uid) {
-        repo.obtenerEventosDeGestor(uid).collect { eventos = it }
+        try {
+            repo.obtenerEventosDeGestor(uid).collect { eventos = it }
+        } catch (_: Exception) { }
     }
 
     Scaffold(
