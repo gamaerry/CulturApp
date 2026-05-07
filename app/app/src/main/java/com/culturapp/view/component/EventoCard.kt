@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.culturapp.model.data.Evento
+import com.culturapp.view.theme.VinoSeleccion
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -79,7 +80,10 @@ fun EventoCard(
                     SuggestionChip(
                         onClick = {},
                         label = { Text("Gratuito", style = MaterialTheme.typography.labelMedium) },
-                        modifier = Modifier.size(height = 28.dp, width = 80.dp)
+                        colors = SuggestionChipDefaults.suggestionChipColors(
+                            containerColor = VinoSeleccion.copy(alpha = 0.14f),
+                            labelColor = VinoSeleccion
+                        )
                     )
                 }
                 evento.categorias.take(2).forEach { cat ->

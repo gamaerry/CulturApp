@@ -1,5 +1,7 @@
 package com.culturapp.view.screen
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -7,11 +9,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -92,11 +98,18 @@ fun PantallaGestor(
         }
     ) { padding ->
         if (eventos.isEmpty()) {
-            EstadoVacio(
-                "Sin eventos registrados",
-                descripcion = "Toca + para registrar tu primer evento",
-                modifier = Modifier.padding(padding)
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+            ) {
+                EstadoVacio(
+                    "Sin eventos registrados",
+                    descripcion = "Toca + para registrar tu primer evento",
+                    modifier = Modifier.weight(1f)
+                )
+                FooterAyuda()
+            }
         } else {
             LazyColumn(
                 modifier = Modifier
@@ -113,6 +126,7 @@ fun PantallaGestor(
                         alVerRechazo = { eventoRechazo = evento }
                     )
                 }
+                item { FooterAyuda() }
             }
         }
     }
@@ -145,6 +159,39 @@ fun PantallaGestor(
                 TextButton(onClick = { eventoRechazo = null }) { Text("Cerrar") }
             }
         )
+    }
+}
+
+@Composable
+private fun FooterAyuda() {
+    val contexto = LocalContext.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 24.dp, horizontal = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        HorizontalDivider()
+        Spacer(Modifier.height(16.dp))
+        Text(
+            "¿Ocupas ayuda personalizada?",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        TextButton(onClick = {
+            val intent = Intent(Intent.ACTION_SENDTO).apply {
+                data = Uri.parse("mailto:")
+                putExtra(
+                    Intent.EXTRA_EMAIL,
+                    arrayOf("gamaerry@gmail.com", "gamaerry.dev@gmail.com")
+                )
+                putExtra(Intent.EXTRA_SUBJECT, "Ayuda personalizada - CulturApp")
+            }
+            contexto.startActivity(Intent.createChooser(intent, "Enviar correo"))
+        }) {
+            Text("Escríbenos")
+        }
     }
 }
 
