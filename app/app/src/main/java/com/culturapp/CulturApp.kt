@@ -9,10 +9,20 @@ import com.google.firebase.firestore.persistentCacheSettings
 class CulturApp : Application() {
     override fun onCreate() {
         super.onCreate()
-        FirebaseFirestore.getInstance().firestoreSettings = firestoreSettings {
-            setLocalCacheSettings(persistentCacheSettings {
-                setSizeBytes(FirebaseFirestoreSettings.CACHE_SIZE_UNLIMITED)
-            })
+        
+        // Configuración de Firestore
+        try {
+            val firestore = FirebaseFirestore.getInstance()
+            val settings = firestoreSettings {
+                setLocalCacheSettings(persistentCacheSettings {
+                    setSizeBytes(FirebaseFirestoreSettings.CACHE_SIZE_UNLIMITED)
+                })
+            }
+            firestore.firestoreSettings = settings
+        } catch (e: Exception) {
+            // Si ya se inicializó (por ejemplo, en un test o por un repo), 
+            // no podemos cambiar los settings, así que solo lo ignoramos
+            // para evitar que la app crashee.
         }
     }
 }
