@@ -10,13 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -27,10 +23,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.culturapp.controller.AuthController
 import com.culturapp.controller.EventosController
 import com.culturapp.controller.FiltrosController
+import com.culturapp.view.component.CabeceraPantalla
 import com.culturapp.view.component.EstadoVacio
 import com.culturapp.view.component.EventoCard
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaInicio(
     alVerDetalle: (String) -> Unit,
@@ -46,13 +42,7 @@ fun PantallaInicio(
     val cargando by eventosController.cargando.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("CulturApp", style = MaterialTheme.typography.titleLarge) },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                titleContentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        )
+        CabeceraPantalla()
 
         OutlinedTextField(
             value = busqueda,

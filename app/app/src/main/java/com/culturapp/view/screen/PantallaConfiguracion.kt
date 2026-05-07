@@ -20,8 +20,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,9 +34,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.culturapp.controller.AuthController
 import com.culturapp.controller.FiltrosController
 import com.culturapp.model.data.Filtros
+import com.culturapp.view.component.CabeceraPantalla
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PantallaConfiguracion(
     authController: AuthController,
@@ -62,13 +61,7 @@ fun PantallaConfiguracion(
     }
 
     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-        TopAppBar(
-            title = { Text("Configuración") },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                titleContentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        )
+        CabeceraPantalla()
 
         Column(modifier = Modifier.padding(16.dp)) {
             Text("Filtros de eventos", style = MaterialTheme.typography.titleMedium)
