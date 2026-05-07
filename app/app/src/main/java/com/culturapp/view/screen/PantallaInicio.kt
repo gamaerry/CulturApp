@@ -12,11 +12,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -42,18 +44,33 @@ fun PantallaInicio(
     val cargando by eventosController.cargando.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize()) {
-        CabeceraPantalla()
-
-        OutlinedTextField(
-            value = busqueda,
-            onValueChange = { eventosController.actualizarBusqueda(it) },
-            placeholder = { Text("Buscar eventos…") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Buscar") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            singleLine = true
-        )
+        CabeceraPantalla {
+            OutlinedTextField(
+                value = busqueda,
+                onValueChange = { eventosController.actualizarBusqueda(it) },
+                placeholder = { Text("Buscar eventos…", color = Color.White.copy(alpha = 0.6f)) },
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Search,
+                        contentDescription = "Buscar",
+                        tint = Color.White.copy(alpha = 0.7f)
+                    )
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                singleLine = true,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = Color.White,
+                    unfocusedTextColor = Color.White,
+                    focusedBorderColor = Color.White.copy(alpha = 0.8f),
+                    unfocusedBorderColor = Color.White.copy(alpha = 0.4f),
+                    cursorColor = Color.White,
+                    focusedContainerColor = Color.White.copy(alpha = 0.12f),
+                    unfocusedContainerColor = Color.White.copy(alpha = 0.08f)
+                )
+            )
+        }
 
         when {
             cargando -> EstadoVacio("Cargando eventos…")

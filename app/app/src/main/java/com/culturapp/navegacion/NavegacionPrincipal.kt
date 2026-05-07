@@ -12,8 +12,12 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import com.culturapp.view.theme.VinoPrimario
+import com.culturapp.view.theme.TextoSobrePrimario
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -58,7 +62,14 @@ fun NavegacionPrincipal(
     Scaffold(
         bottomBar = {
             if (mostrarBottomNav) {
-                NavigationBar {
+                val coloresItem = NavigationBarItemDefaults.colors(
+                    selectedIconColor = VinoPrimario,
+                    selectedTextColor = TextoSobrePrimario,
+                    indicatorColor = TextoSobrePrimario,
+                    unselectedIconColor = TextoSobrePrimario.copy(alpha = 0.6f),
+                    unselectedTextColor = TextoSobrePrimario.copy(alpha = 0.6f)
+                )
+                NavigationBar(containerColor = VinoPrimario) {
                     NavigationBarItem(
                         selected = destinoActual is Inicio,
                         onClick = {
@@ -66,7 +77,8 @@ fun NavegacionPrincipal(
                             backStack.add(Inicio)
                         },
                         icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
-                        label = { Text("Inicio") }
+                        label = { Text("Inicio") },
+                        colors = coloresItem
                     )
                     NavigationBarItem(
                         selected = destinoActual is Mapa,
@@ -75,7 +87,8 @@ fun NavegacionPrincipal(
                             backStack.add(Mapa)
                         },
                         icon = { Icon(Icons.Default.LocationOn, contentDescription = "Mapa") },
-                        label = { Text("Mapa") }
+                        label = { Text("Mapa") },
+                        colors = coloresItem
                     )
                     if (estaAutenticado) {
                         NavigationBarItem(
@@ -85,7 +98,8 @@ fun NavegacionPrincipal(
                                 backStack.add(GestorEventos)
                             },
                             icon = { Icon(Icons.Default.Star, contentDescription = "Mis Eventos") },
-                            label = { Text("Mis Eventos") }
+                            label = { Text("Mis Eventos") },
+                            colors = coloresItem
                         )
                     }
                     NavigationBarItem(
@@ -95,7 +109,8 @@ fun NavegacionPrincipal(
                             backStack.add(Configuracion)
                         },
                         icon = { Icon(Icons.Default.Settings, contentDescription = "Configuración") },
-                        label = { Text("Config.") }
+                        label = { Text("Config.") },
+                        colors = coloresItem
                     )
                 }
             }

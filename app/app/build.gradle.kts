@@ -96,7 +96,6 @@ dependencies {
 
     // Coil (carga de imágenes)
     implementation(libs.coil.compose)
-    implementation(libs.coil.svg)
 
     // Serialización JSON (Filtros en DataStore)
     implementation(libs.kotlinx.serialization.json)
