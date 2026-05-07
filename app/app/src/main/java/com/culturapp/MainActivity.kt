@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
 
     private fun resolverIntent(intent: Intent) = when {
         intent.action == Intent.ACTION_VIEW &&
-            intent.data?.host == "culturapp.mx" &&
+            intent.data?.host == "v0-culturapp-android-app-links-f098u04t3.vercel.app" &&
             intent.data?.pathSegments?.firstOrNull() == "evento" -> {
             val id = intent.data?.pathSegments?.getOrNull(1).orEmpty()
             if (id.isNotBlank()) DetalleEvento(id) else Inicio

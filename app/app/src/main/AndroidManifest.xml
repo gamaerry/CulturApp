@@ -35,16 +35,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- App Links para https://culturapp.mx/evento/{id} — RF13 -->
+            <!-- App Links para https://v0-culturapp-android-app-links-f098u04t3.vercel.app/evento/{id} — RF13 -->
             <!-- Requiere /.well-known/assetlinks.json en el servidor web -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data
-                    android:scheme="https"
-                    android:host="culturapp.mx"
-                    android:pathPrefix="/evento/" />
                 <data
                     android:scheme="https"
                     android:host="v0-culturapp-android-app-links-f098u04t3.vercel.app"
