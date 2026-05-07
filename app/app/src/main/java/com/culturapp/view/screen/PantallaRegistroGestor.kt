@@ -22,8 +22,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import com.culturapp.view.component.CabeceraPantalla
 import com.culturapp.view.component.coloresChipFiltro
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -31,8 +31,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,7 +51,7 @@ import com.culturapp.controller.FiltrosController
 import com.culturapp.controller.GestorController
 import com.culturapp.model.data.Gestor
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PantallaRegistroGestor(
     alTerminar: () -> Unit,
@@ -111,12 +109,8 @@ fun PantallaRegistroGestor(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Perfil de gestor") },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary
-                )
+            CabeceraPantalla(
+                alRegresar = alTerminar
             )
         },
         snackbarHost = { SnackbarHost(snackbar) }

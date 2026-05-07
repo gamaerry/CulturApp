@@ -143,7 +143,8 @@ fun NavegacionPrincipal(
                             backStack.clear()
                             backStack.add(Mapa)
                         },
-                        alVerPerfilGestor = { uid -> backStack.add(PerfilGestor(uid)) }
+                        alVerPerfilGestor = { uid -> backStack.add(PerfilGestor(uid)) },
+                        alRegresar = { backStack.removeLastOrNull() }
                     )
                 }
                 entry<Configuracion> {
@@ -156,7 +157,7 @@ fun NavegacionPrincipal(
                     PantallaRegistroGestor(
                         alTerminar = {
                             backStack.removeLastOrNull()
-                            backStack.add(GestorEventos)
+                            if (estaAutenticado) backStack.add(GestorEventos)
                         }
                     )
                 }
@@ -177,7 +178,8 @@ fun NavegacionPrincipal(
                     PantallaPerfilGestor(
                         uidGestor = clave.uidGestor,
                         authController = authController,
-                        alEditar = { backStack.add(RegistroGestor) }
+                        alEditar = { backStack.add(RegistroGestor) },
+                        alRegresar = { backStack.removeLastOrNull() }
                     )
                 }
             }

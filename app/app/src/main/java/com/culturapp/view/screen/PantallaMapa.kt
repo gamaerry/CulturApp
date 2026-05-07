@@ -11,12 +11,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.culturapp.controller.FiltrosController
 import com.culturapp.controller.MapaController
 import com.culturapp.view.component.BottomSheetEvento
+import com.culturapp.view.component.CabeceraPantalla
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
+import androidx.compose.foundation.layout.Column
 
 private val MORELIA = LatLng(19.7028, -101.1924)
 
@@ -36,31 +38,34 @@ fun PantallaMapa(
         position = CameraPosition.fromLatLngZoom(MORELIA, 13f)
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        GoogleMap(
-            modifier = Modifier.fillMaxSize(),
-            cameraPositionState = camaraState
-        ) {
-            marcadores.forEach { evento ->
-                val ubicacion = evento.ubicacion ?: return@forEach
-                Marker(
-                    state = MarkerState(LatLng(ubicacion.latitude, ubicacion.longitude)),
-                    title = evento.titulo,
-                    snippet = evento.sede.ifBlank { evento.direccion },
-                    onClick = {
-                        mapaController.seleccionarEvento(evento)
-                        false
-                    }
+    Column(modifier = Modifier.fillMaxSize()) {
+        CabeceraPantalla()
+        Box(modifier = Modifier.weight(1f)) {
+            GoogleMap(
+                modifier = Modifier.fillMaxSize(),
+                cameraPositionState = camaraState
+            ) {
+                marcadores.forEach { evento ->
+                    val ubicacion = evento.ubicacion ?: return@forEach
+                    Marker(
+                        state = MarkerState(LatLng(ubicacion.latitude, ubicacion.longitude)),
+                        title = evento.titulo,
+                        snippet = evento.sede.ifBlank { evento.direccion },
+                        onClick = {
+                            mapaController.seleccionarEvento(evento)
+                            false
+                        }
+                    )
+                }
+            }
+
+            eventoSeleccionado?.let { evento ->
+                BottomSheetEvento(
+                    evento = evento,
+                    alVerDetalle = alVerDetalle,
+                    alCerrar = { mapaController.deseleccionarEvento() }
                 )
             }
-        }
-
-        eventoSeleccionado?.let { evento ->
-            BottomSheetEvento(
-                evento = evento,
-                alVerDetalle = alVerDetalle,
-                alCerrar = { mapaController.deseleccionarEvento() }
-            )
         }
     }
 }

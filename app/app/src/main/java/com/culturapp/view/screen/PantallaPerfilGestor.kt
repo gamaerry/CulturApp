@@ -19,14 +19,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,12 +44,15 @@ import com.culturapp.model.data.Gestor
 import com.culturapp.model.repository.GestorRepository
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+import com.culturapp.view.component.CabeceraPantalla
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PantallaPerfilGestor(
     uidGestor: String,
     authController: AuthController,
-    alEditar: () -> Unit
+    alEditar: () -> Unit,
+    alRegresar: () -> Unit
 ) {
     val contexto = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -71,12 +71,8 @@ fun PantallaPerfilGestor(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("Perfil del gestor") },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary
-                )
+            CabeceraPantalla(
+                alRegresar = alRegresar
             )
         }
     ) { padding ->
