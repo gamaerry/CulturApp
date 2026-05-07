@@ -418,7 +418,7 @@ La pantalla de detalle del evento debe presentar, en el siguiente orden:
 #tabla-rf("12", "Compartir evento", rnf: "Portabilidad")
 
 El botón "Compartir" disponible en el RF11 y en el bottom sheet del RF10 debe:
-+ Construir un Android App Link con el formato `https://culturapp.mx/evento/{id}`, donde `{id}` es el identificador del documento en Firestore.
++ Construir un Android App Link con el formato `https://v0-culturapp-android-app-links-f098u04t3.vercel.app/evento/{id}`, donde `{id}` es el identificador del documento en Firestore.
 + Invocar el intent nativo de Android `ACTION_SEND` con el enlace como texto plano, presentando el selector estándar del sistema operativo con todas las apps disponibles (WhatsApp, Messenger, correo, etc.). CulturApp no filtra ni restringe las opciones del selector.
 + En dispositivos sin CulturApp instalada, el enlace se abre en el navegador mostrando la información básica del evento desde la capa web asociada al dominio del App Link.
 
