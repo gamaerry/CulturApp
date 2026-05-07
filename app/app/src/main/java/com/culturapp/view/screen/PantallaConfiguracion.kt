@@ -1,5 +1,6 @@
 package com.culturapp.view.screen
 
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -128,7 +129,10 @@ fun PantallaConfiguracion(
 
             Spacer(Modifier.height(16.dp))
             OutlinedButton(
-                onClick = { filtrosController.limpiar() },
+                onClick = {
+                    filtrosController.limpiar()
+                    Toast.makeText(contexto, "Filtros limpiados", Toast.LENGTH_SHORT).show()
+                },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Limpiar filtros") }
 

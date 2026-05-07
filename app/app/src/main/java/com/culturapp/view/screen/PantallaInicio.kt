@@ -1,5 +1,6 @@
 package com.culturapp.view.screen
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -49,6 +51,7 @@ fun PantallaInicio(
     val cargando by eventosController.cargando.collectAsStateWithLifecycle()
     val filtrosActuales by filtrosController.filtros.collectAsStateWithLifecycle()
     val hayFiltrosActivos = filtrosActuales != Filtros()
+    val contexto = LocalContext.current
 
     Column(modifier = Modifier.fillMaxSize()) {
         CabeceraPantalla {
@@ -81,7 +84,10 @@ fun PantallaInicio(
                         unfocusedContainerColor = Color.White.copy(alpha = 0.08f)
                     )
                 )
-                IconButton(onClick = { filtrosController.limpiar() }) {
+                IconButton(onClick = {
+                    filtrosController.limpiar()
+                    Toast.makeText(contexto, "Filtros limpiados", Toast.LENGTH_SHORT).show()
+                }) {
                     Icon(
                         Icons.Default.Tune,
                         contentDescription = "Filtros",
