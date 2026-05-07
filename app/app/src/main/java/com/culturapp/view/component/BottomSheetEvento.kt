@@ -85,7 +85,7 @@ fun BottomSheetEvento(
 }
 
 fun compartirEvento(context: Context, idEvento: String) {
-    val url = "https://culturapp.mx/evento/$idEvento"
+    val url = "https://v0-culturapp-android-app-links-f098u04t3.vercel.app/evento/$idEvento"
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, url)
