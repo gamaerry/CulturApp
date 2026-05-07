@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.storage)
+    implementation("com.google.firebase:firebase-analytics")
 
     // Google Maps + Sign-In
     implementation(libs.maps.compose)

@@ -1,31 +1,44 @@
 {
   "project_info": {
-    "project_number": "000000000000",
-    "project_id": "culturapp-placeholder",
-    "storage_bucket": "culturapp-placeholder.appspot.com"
+    "project_number": "490278045776",
+    "project_id": "culturapp-a4527",
+    "storage_bucket": "culturapp-a4527.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "mobilesdk_app_id": "1:490278045776:android:59724f28fef73763fa2955",
         "android_client_info": {
           "package_name": "com.culturapp"
         }
       },
       "oauth_client": [
         {
-          "client_id": "000000000000-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com",
+          "client_id": "490278045776-vbejnvhfirk3fen0r8tv21ha33hs9q2m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.culturapp",
+            "certificate_hash": "0feaa01e9fd7609cd7fe1da462f149f0c283b50e"
+          }
+        },
+        {
+          "client_id": "490278045776-n622srpfn8aoufr35fvm4onrrme71jci.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "PLACEHOLDER_API_KEY"
+          "current_key": "AIzaSyC0efz5bAL0jNF77v_ogBszZdtMyO4ZuaI"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "490278045776-n622srpfn8aoufr35fvm4onrrme71jci.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

@@ -60,6 +60,6 @@ class AuthController(app: Application) : AndroidViewModel(app) {
 
     companion object {
         // Reemplazar con el Web client ID de la consola de Firebase
-        const val WEB_CLIENT_ID = "TU_WEB_CLIENT_ID.apps.googleusercontent.com"
+        const val WEB_CLIENT_ID = "490278045776-n622srpfn8aoufr35fvm4onrrme71jci.apps.googleusercontent.com"
     }
 }

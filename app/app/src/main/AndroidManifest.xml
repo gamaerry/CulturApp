@@ -45,6 +45,10 @@
                     android:scheme="https"
                     android:host="culturapp.mx"
                     android:pathPrefix="/evento/" />
+                <data
+                    android:scheme="https"
+                    android:host="v0-culturapp-android-app-links-f098u04t3.vercel.app"
+                    android:pathPrefix="/evento/" />
             </intent-filter>
 
         </activity>
