@@ -18,7 +18,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -49,7 +48,6 @@ fun PantallaConfiguracion(
     val filtrosGuardados by filtrosController.filtros.collectAsStateWithLifecycle()
     val categorias by filtrosController.categorias.collectAsStateWithLifecycle()
 
-    var filtrosTemp by remember(filtrosGuardados) { mutableStateOf(filtrosGuardados) }
     var eraAutenticado by remember { mutableStateOf(estaAutenticado) }
     LaunchedEffect(estaAutenticado) {
         if (estaAutenticado && !eraAutenticado) alIniciarSesion()
@@ -77,13 +75,13 @@ fun PantallaConfiguracion(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 categorias.forEach { cat ->
                     FilterChip(
-                        selected = cat in filtrosTemp.categorias,
+                        selected = cat in filtrosGuardados.categorias,
                         onClick = {
-                            filtrosTemp = if (cat in filtrosTemp.categorias) {
-                                filtrosTemp.copy(categorias = filtrosTemp.categorias - cat)
-                            } else {
-                                filtrosTemp.copy(categorias = filtrosTemp.categorias + cat)
-                            }
+                            val nuevas = if (cat in filtrosGuardados.categorias)
+                                filtrosGuardados.categorias - cat
+                            else
+                                filtrosGuardados.categorias + cat
+                            filtrosController.guardar(filtrosGuardados.copy(categorias = nuevas))
                         },
                         label = { Text(cat) }
                     )
@@ -99,8 +97,8 @@ fun PantallaConfiguracion(
                     Filtros.COSTO_DE_PAGO to "De pago"
                 ).forEach { (valor, etiqueta) ->
                     FilterChip(
-                        selected = filtrosTemp.costo == valor,
-                        onClick = { filtrosTemp = filtrosTemp.copy(costo = valor) },
+                        selected = filtrosGuardados.costo == valor,
+                        onClick = { filtrosController.guardar(filtrosGuardados.copy(costo = valor)) },
                         label = { Text(etiqueta) }
                     )
                 }
@@ -116,30 +114,18 @@ fun PantallaConfiguracion(
                     Filtros.DURACION_MAS_3H to "> 3 horas"
                 ).forEach { (valor, etiqueta) ->
                     FilterChip(
-                        selected = filtrosTemp.duracion == valor,
-                        onClick = { filtrosTemp = filtrosTemp.copy(duracion = valor) },
+                        selected = filtrosGuardados.duracion == valor,
+                        onClick = { filtrosController.guardar(filtrosGuardados.copy(duracion = valor)) },
                         label = { Text(etiqueta) }
                     )
                 }
             }
 
             Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Button(
-                    onClick = { filtrosController.guardar(filtrosTemp) },
-                    modifier = Modifier.weight(1f)
-                ) { Text("Guardar filtros") }
-                OutlinedButton(
-                    onClick = {
-                        filtrosController.limpiar()
-                        filtrosTemp = Filtros()
-                    },
-                    modifier = Modifier.weight(1f)
-                ) { Text("Limpiar") }
-            }
+            OutlinedButton(
+                onClick = { filtrosController.limpiar() },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Limpiar filtros") }
 
             Spacer(Modifier.height(24.dp))
             Text("Cuenta de gestor", style = MaterialTheme.typography.titleMedium)
