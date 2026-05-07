@@ -131,7 +131,7 @@ fun PantallaConfiguracion(
             OutlinedButton(
                 onClick = {
                     filtrosController.limpiar()
-                    Toast.makeText(contexto, "Filtros limpiados", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(contexto.applicationContext, "Filtros limpiados", Toast.LENGTH_LONG).show()
                 },
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Limpiar filtros") }

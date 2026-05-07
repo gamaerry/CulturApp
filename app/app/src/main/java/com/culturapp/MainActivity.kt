@@ -14,13 +14,18 @@ import com.culturapp.navegacion.Inicio
 import com.culturapp.navegacion.NavegacionPrincipal
 import com.culturapp.view.theme.CulturAppTema
 
+import android.graphics.Color as AndroidColor
+import com.culturapp.view.theme.VinoPrimario
+import androidx.compose.ui.graphics.toArgb
+
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val colorVino = VinoPrimario.toArgb()
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(colorVino)
         )
         val initialKey = resolverIntent(intent)
         setContent {
