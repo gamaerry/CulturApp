@@ -52,7 +52,13 @@ class EventosController(
 
     private fun esPasado(evento: Evento): Boolean {
         val ahora = com.google.firebase.Timestamp.now()
-        val fin = evento.fechaFin ?: evento.fechaInicio
+        val fin = evento.fechaFin ?: run {
+            if (evento.duracionMinutos > 0)
+                com.google.firebase.Timestamp(
+                    evento.fechaInicio.seconds + evento.duracionMinutos * 60L, 0
+                )
+            else return false
+        }
         return fin < ahora
     }
 

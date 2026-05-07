@@ -32,6 +32,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -59,9 +60,15 @@ import com.culturapp.model.data.Evento
 import com.culturapp.model.repository.EventoRepository
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.rememberDatePickerState
 import com.google.firebase.Timestamp
 import com.google.firebase.firestore.GeoPoint
 import com.google.maps.android.compose.GoogleMap
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
@@ -98,6 +105,9 @@ fun PantallaRegistroEvento(
     var fotosUris by remember { mutableStateOf(emptyList<Uri>()) }
     var fotosExistentes by remember { mutableStateOf(emptyList<String>()) }
     var ubicacionSeleccionada by remember { mutableStateOf<GeoPoint?>(null) }
+    var fechaInicioMs by remember { mutableStateOf(System.currentTimeMillis()) }
+    var mostrarDatePicker by remember { mutableStateOf(false) }
+    val formatoFecha = remember { SimpleDateFormat("dd/MM/yyyy", Locale("es", "MX")) }
 
     val launcherFotos = rememberLauncherForActivityResult(
         ActivityResultContracts.GetMultipleContents()
@@ -124,6 +134,7 @@ fun PantallaRegistroEvento(
                     categoriasSeleccionadas = ev.categorias
                     fotosExistentes = ev.fotos
                     ubicacionSeleccionada = ev.ubicacion
+                    fechaInicioMs = ev.fechaInicio.seconds * 1000
                 }
             }
         }
@@ -141,6 +152,22 @@ fun PantallaRegistroEvento(
             snackbar.showSnackbar(error!!)
             gestorController.limpiarMensajes()
         }
+    }
+
+    if (mostrarDatePicker) {
+        val estadoDatePicker = rememberDatePickerState(initialSelectedDateMillis = fechaInicioMs)
+        DatePickerDialog(
+            onDismissRequest = { mostrarDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    estadoDatePicker.selectedDateMillis?.let { fechaInicioMs = it }
+                    mostrarDatePicker = false
+                }) { Text("Aceptar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDatePicker = false }) { Text("Cancelar") }
+            }
+        ) { DatePicker(state = estadoDatePicker) }
     }
 
     Scaffold(
@@ -179,6 +206,18 @@ fun PantallaRegistroEvento(
                 minLines = 3,
                 maxLines = 6
             )
+
+            Box {
+                OutlinedTextField(
+                    value = formatoFecha.format(Date(fechaInicioMs)),
+                    onValueChange = {},
+                    label = { Text("Fecha del evento *") },
+                    modifier = Modifier.fillMaxWidth(),
+                    readOnly = true,
+                    enabled = false
+                )
+                Box(modifier = Modifier.matchParentSize().clickable { mostrarDatePicker = true })
+            }
 
             OutlinedTextField(
                 value = hora,
@@ -328,7 +367,7 @@ fun PantallaRegistroEvento(
                         id = idEventoEditar ?: "",
                         titulo = titulo,
                         descripcion = descripcion,
-                        fechaInicio = Timestamp.now(),
+                        fechaInicio = Timestamp(fechaInicioMs / 1000, 0),
                         hora = hora,
                         categorias = categoriasSeleccionadas,
                         costo = costo,
