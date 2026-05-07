@@ -8,7 +8,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.Modifier
+import androidx.core.view.WindowCompat
 import com.culturapp.navegacion.DetalleEvento
 import com.culturapp.navegacion.Inicio
 import com.culturapp.navegacion.NavegacionPrincipal
@@ -16,7 +21,6 @@ import com.culturapp.view.theme.CulturAppTema
 
 import android.graphics.Color as AndroidColor
 import com.culturapp.view.theme.VinoPrimario
-import androidx.compose.ui.graphics.toArgb
 
 class MainActivity : ComponentActivity() {
 
@@ -30,6 +34,7 @@ class MainActivity : ComponentActivity() {
         val initialKey = resolverIntent(intent)
         setContent {
             CulturAppTema {
+                AplicarColoresBarrasSistema()
                 Surface(modifier = Modifier.fillMaxSize()) {
                     NavegacionPrincipal(initialKey = initialKey)
                 }
@@ -52,5 +57,20 @@ class MainActivity : ComponentActivity() {
             if (id.isNotBlank()) DetalleEvento(id) else Inicio
         }
         else -> Inicio
+    }
+}
+
+@Composable
+private fun MainActivity.AplicarColoresBarrasSistema() {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+
+    SideEffect {
+        window.navigationBarColor = VinoPrimario.toArgb()
+        window.isNavigationBarContrastEnforced = false
+
+        val insetsController = WindowCompat.getInsetsController(window, view)
+        insetsController.isAppearanceLightNavigationBars = false
+        insetsController.isAppearanceLightStatusBars = false
     }
 }
