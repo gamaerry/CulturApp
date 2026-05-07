@@ -8,7 +8,8 @@ service cloud.firestore {
     }
 
     match /eventos/{eventoId} {
-      allow read: if resource.data.estado == 'aprobado';
+      allow read: if resource.data.estado == 'aprobado'
+                  || (request.auth != null && resource.data.uidGestor == request.auth.uid);
       allow create: if request.auth != null
                     && esGestorRegistrado(request.auth.uid)
                     && request.resource.data.estado == 'pendiente';
