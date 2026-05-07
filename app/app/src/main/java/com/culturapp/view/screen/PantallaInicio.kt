@@ -54,48 +54,50 @@ fun PantallaInicio(
     val contexto = LocalContext.current
 
     Column(modifier = Modifier.fillMaxSize()) {
-        CabeceraPantalla {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                OutlinedTextField(
-                    value = busqueda,
-                    onValueChange = { eventosController.actualizarBusqueda(it) },
-                    placeholder = { Text("Buscar eventos…", color = Color.White.copy(alpha = 0.6f)) },
-                    leadingIcon = {
-                        Icon(
-                            Icons.Default.Search,
-                            contentDescription = "Buscar",
-                            tint = Color.White.copy(alpha = 0.7f)
+        CabeceraPantalla(
+            contenido = {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedTextField(
+                        value = busqueda,
+                        onValueChange = { eventosController.actualizarBusqueda(it) },
+                        placeholder = { Text("Buscar eventos…", color = Color.White.copy(alpha = 0.6f)) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Default.Search,
+                                contentDescription = "Buscar",
+                                tint = Color.White.copy(alpha = 0.7f)
+                            )
+                        },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Color.White,
+                            unfocusedTextColor = Color.White,
+                            focusedBorderColor = Color.White.copy(alpha = 0.8f),
+                            unfocusedBorderColor = Color.White.copy(alpha = 0.4f),
+                            cursorColor = Color.White,
+                            focusedContainerColor = Color.White.copy(alpha = 0.12f),
+                            unfocusedContainerColor = Color.White.copy(alpha = 0.08f)
                         )
-                    },
-                    modifier = Modifier.weight(1f),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedBorderColor = Color.White.copy(alpha = 0.8f),
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.4f),
-                        cursorColor = Color.White,
-                        focusedContainerColor = Color.White.copy(alpha = 0.12f),
-                        unfocusedContainerColor = Color.White.copy(alpha = 0.08f)
                     )
-                )
-                IconButton(onClick = {
-                    filtrosController.limpiar()
-                    Toast.makeText(contexto.applicationContext, "Filtros limpiados", Toast.LENGTH_LONG).show()
-                }) {
-                    Icon(
-                        Icons.Default.Tune,
-                        contentDescription = "Filtros",
-                        tint = if (hayFiltrosActivos) Color.White else Color.White.copy(alpha = 0.5f)
-                    )
+                    IconButton(onClick = {
+                        filtrosController.limpiar()
+                        Toast.makeText(contexto.applicationContext, "Filtros limpiados", Toast.LENGTH_LONG).show()
+                    }) {
+                        Icon(
+                            Icons.Default.Tune,
+                            contentDescription = "Filtros",
+                            tint = if (hayFiltrosActivos) Color.White else Color.White.copy(alpha = 0.5f)
+                        )
+                    }
                 }
             }
-        }
+        )
 
         when {
             cargando -> EstadoVacio("Cargando eventos…")

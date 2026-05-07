@@ -57,7 +57,7 @@
 
 = 1. Introducción
 
-El presente documento constituye la Especificación de Requisitos de Software (ERS) para el proyecto CulturApp, una aplicación móvil de 7 módulos que permite a la comunidad artística, gestores culturales y público en general de la ciudad de Morelia publicar y consultar eventos artísticos. Esta especificación sigue los lineamientos del estándar IEEE 830-1998.
+El presente documento constituye la Especificación de Requisitos de Software (ERS) para el proyecto CulturApp, una aplicación móvil de siete módulos (Principal, Mapa, Configuración, Evento, Gestor, Registro de usuario y Registro de evento) que permite a la comunidad artística, gestores culturales y público en general de la ciudad de Morelia publicar y consultar eventos artísticos. Esta especificación sigue los lineamientos del estándar IEEE 830-1998.
 
 == 1.1 Propósito
 
@@ -218,6 +218,8 @@ Se identifican tres tipos de usuarios:
 - Implementación de un modo oscuro para mejorar la accesibilidad visual.
 
 - Versión web de la plataforma que comparte tanto la identidad visual como las funciones que realiza.
+
+- Permitir a los usuarios públicos guardar sus eventos favoritos tal y como lo encontraron, siendo esta la única manera de guardar eventos pasados ya no disponibles en la plataforma.
 
 = 3. Requisitos específicos
 
