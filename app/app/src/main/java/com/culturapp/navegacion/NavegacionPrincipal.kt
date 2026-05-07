@@ -128,7 +128,6 @@ fun NavegacionPrincipal(
                 entry<Inicio> {
                     PantallaInicio(
                         alVerDetalle = { id -> backStack.add(DetalleEvento(id)) },
-                        alVerFiltros = { backStack.clear(); backStack.add(Configuracion) },
                         authController = authController
                     )
                 }

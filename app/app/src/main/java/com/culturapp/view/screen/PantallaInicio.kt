@@ -37,7 +37,6 @@ import com.culturapp.view.component.EventoCard
 @Composable
 fun PantallaInicio(
     alVerDetalle: (String) -> Unit,
-    alVerFiltros: () -> Unit,
     authController: AuthController,
     filtrosController: FiltrosController = viewModel()
 ) {
@@ -82,7 +81,7 @@ fun PantallaInicio(
                         unfocusedContainerColor = Color.White.copy(alpha = 0.08f)
                     )
                 )
-                IconButton(onClick = alVerFiltros) {
+                IconButton(onClick = { filtrosController.limpiar() }) {
                     Icon(
                         Icons.Default.Tune,
                         contentDescription = "Filtros",
