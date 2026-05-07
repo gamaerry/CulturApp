@@ -138,6 +138,7 @@ El resto de este documento se organiza de la siguiente manera:
 
 - *Sección 2 - Descripción general:* presenta la perspectiva del producto, sus funcionalidades principales, las características de los usuarios, restricciones de diseño, suposiciones y la evolución previsible.
 - *Sección 3 - Requisitos específicos:* detalla los requisitos de interfaces, los requisitos funcionales y los requisitos no funcionales (rendimiento, seguridad, fiabilidad, disponibilidad, mantenibilidad y portabilidad).
+- *Sección 4 - Apéndices:* información complementaria.
 
 = 2. Descripción general
 
@@ -498,3 +499,41 @@ Al lanzar la aplicación mediante un Android App Link, el sistema debe:
 - El tamaño mínimo de todas las áreas táctiles debe ser de 48 × 48 dp, conforme a las guías de Material Design.
 - Los tamaños de texto deben especificarse en unidades `sp` para respetar el escalado de fuente configurado por el usuario en el sistema operativo Android.
 - El bottom sheet (RF10) debe cerrarse también mediante el botón de retroceso del sistema (gesto de navegación o botón físico), sin depender exclusivamente del gesto táctil de arrastre.
+
+= 4. Apéndices
+
+== 4.1 Capturas de pantalla
+#figure(
+  image("pagina principal.png", width: 53%),
+  caption: [Módulo principal de CulturApp con el listado inicial de eventos próximos y la barra de navegación inferior.]
+)
+
+#figure(
+  image("mapa de eventos.png", width: 55%),
+  caption: [Módulo mapa con la distribución geográfica de los eventos culturales mediante marcadores interactivos.]
+)
+
+#figure(
+  image("informacion del evento particular en el mapa.png", width: 55%),
+  caption: [Bottom sheet del módulo mapa al seleccionar un evento, mostrando su información resumida y acciones disponibles.]
+)
+
+#figure(
+  image("filtrado de eventos y configuracion del usuario.png", width: 55%),
+  caption: [Módulo de configuración con filtros persistentes de eventos y opciones de personalización del usuario.]
+)
+
+#figure(
+  image("gestion de eventos.png", width: 55%),
+  caption: [Módulo de gestión de eventos del usuario gestor, con acceso a registro, edición y eliminación de publicaciones.]
+)
+
+#figure(
+  image("perfil del gestor o autor.png", width: 55%),
+  caption: [Pantalla de perfil del gestor o autor del evento, con datos de contacto, categorías y presentación pública.]
+)
+
+#figure(
+  image("modulo_perfil.png", width: 55%),
+  caption: [Módulo de perfil del usuario gestor con la información general de su cuenta dentro de la plataforma.]
+)
