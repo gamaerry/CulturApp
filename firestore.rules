@@ -12,9 +12,13 @@ service cloud.firestore {
                   || (request.auth != null && resource.data.uidGestor == request.auth.uid);
       allow create: if request.auth != null
                     && esGestorRegistrado(request.auth.uid)
+                    && request.resource.data.uidGestor == request.auth.uid
                     && request.resource.data.estado == 'pendiente';
+      // toda edición vuelve a revisión: aprobar solo se hace desde la consola
       allow update: if request.auth != null
                     && resource.data.uidGestor == request.auth.uid
+                    && request.resource.data.uidGestor == request.auth.uid
+                    && request.resource.data.estado == 'pendiente'
                     && esGestorRegistrado(request.auth.uid);
       allow delete: if request.auth != null
                     && resource.data.uidGestor == request.auth.uid;

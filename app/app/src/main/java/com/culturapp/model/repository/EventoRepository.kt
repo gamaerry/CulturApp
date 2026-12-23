@@ -58,7 +58,7 @@ class EventoRepository {
     }
 
     suspend fun eliminarEvento(id: String) {
-        coleccion.document(id).delete().await()
+        // Las fotos van primero: las reglas de Storage consultan el evento para saber de quién son
         val ref = almacenamiento.reference.child("eventos/$id")
         try {
             val items = ref.listAll().await()
@@ -66,5 +66,6 @@ class EventoRepository {
         } catch (_: Exception) {
             // Si no hay fotos, ignorar
         }
+        coleccion.document(id).delete().await()
     }
 }

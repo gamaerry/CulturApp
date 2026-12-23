@@ -58,12 +58,17 @@ service cloud.firestore {
     }
 
     match /eventos/{eventoId} {
-      allow read: if resource.data.estado == 'aprobado';
+      allow read: if resource.data.estado == 'aprobado'
+                  || (request.auth != null && resource.data.uidGestor == request.auth.uid);
       allow create: if request.auth != null
                     && esGestorRegistrado(request.auth.uid)
+                    && request.resource.data.uidGestor == request.auth.uid
                     && request.resource.data.estado == 'pendiente';
+      // toda edición vuelve a revisión: aprobar solo se hace desde la consola
       allow update: if request.auth != null
                     && resource.data.uidGestor == request.auth.uid
+                    && request.resource.data.uidGestor == request.auth.uid
+                    && request.resource.data.estado == 'pendiente'
                     && esGestorRegistrado(request.auth.uid);
       allow delete: if request.auth != null
                     && resource.data.uidGestor == request.auth.uid;
@@ -89,14 +94,19 @@ Aplicar en Firebase Console → Storage → Reglas:
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /perfiles/{uid}.jpg {
+    match /perfiles/{uid}/{archivo} {
       allow read: if true;
       allow write: if request.auth != null && request.auth.uid == uid;
     }
     match /eventos/{eventoId}/{archivo} {
       allow read: if true;
-      allow write: if request.auth != null;
-      allow delete: if request.auth != null;
+      allow write: if esDuenoDelEvento(eventoId);
+    }
+
+    // el evento debe existir en Firestore y ser de quien escribe o borra
+    function esDuenoDelEvento(eventoId) {
+      return request.auth != null
+             && firestore.get(/databases/(default)/documents/eventos/$(eventoId)).data.uidGestor == request.auth.uid;
     }
   }
 }
